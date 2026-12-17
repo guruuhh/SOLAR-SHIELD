@@ -314,10 +314,15 @@
     const x = c.x + Math.cos(angle) * outer;
     const y = c.y + Math.sin(angle) * outer;
     const speed = config[state.level].speed * speedScale;
-    const drift = state.level >= 2 ? rand(state.level === 3 ? -.3 : -.22, state.level === 3 ? .3 : .22) : rand(-.045, .045);
+    const drift = kind === 'seeker'
+      ? rand(-.025, .025)
+      : state.level >= 2
+        ? rand(state.level === 3 ? -.3 : -.22, state.level === 3 ? .3 : .22)
+        : rand(-.045, .045);
     state.hazards.push({
       x, y, angle, speed, drift, kind,
-      radius: kind === 'heavy' ? 8 : rand(5, 7),
+      radius: kind === 'heavy' ? 8 : kind === 'seeker' ? 6.5 : rand(5, 7),
+      turnRate: kind === 'seeker' ? .36 : 0,
       trail: [],
       wobble: rand(0, Math.PI * 2),
       passedShield: false,
@@ -335,12 +340,18 @@
     const speedScale = rand(.9, 1.13) + progress * speedRamp;
     const roll = Math.random();
     const kind = state.level === 3
-      ? roll < .14 ? 'heavy' : roll < .46 ? 'splitter' : 'flare'
+      ? roll < .12 ? 'heavy' : roll < .38 ? 'splitter' : roll < .54 ? 'seeker' : 'flare'
       : state.level === 2 && roll < .18 ? 'heavy' : 'flare';
     spawnHazard(angle, speedScale, kind);
     if (state.level >= 2 && (state.wave > 1 || Math.random() < .28) && Math.random() < (state.level === 3 ? .55 : .57)) {
       const separation = rand(.42, 1.25) * (Math.random() < .5 ? -1 : 1);
-      const extraKind = state.level === 3 && Math.random() < .3 ? 'splitter' : Math.random() < .25 ? 'heavy' : 'flare';
+      let extraKind;
+      if (state.level === 3) {
+        const extraRoll = Math.random();
+        extraKind = extraRoll < .25 ? 'splitter' : extraRoll < .43 ? 'seeker' : extraRoll < .58 ? 'heavy' : 'flare';
+      } else {
+        extraKind = Math.random() < .25 ? 'heavy' : 'flare';
+      }
       spawnHazard(wrapAngle(angle + separation), speedScale * rand(.88, 1.12), extraKind);
     }
     if (state.level === 1 && state.wave === 3 && Math.random() < .22) {
@@ -427,7 +438,16 @@
       const h = state.hazards[i];
       h.wobble += dt * (state.level === 1 ? 1.2 : state.level === 2 ? 3.2 : 4.1);
       const wobble = state.level === 3 ? .17 : state.level === 2 ? .11 : 0;
-      h.angle = wrapAngle(h.angle + h.drift * dt + Math.sin(h.wobble) * wobble * dt);
+      let steering = 0;
+      if (h.turnRate) {
+        const openAngle = state.shieldAngle + Math.PI;
+        const targetX = c.x + Math.cos(openAngle) * shieldRadius;
+        const targetY = c.y + Math.sin(openAngle) * shieldRadius;
+        const targetHeading = Math.atan2(targetY - h.y, targetX - h.x);
+        const currentHeading = wrapAngle(h.angle + Math.PI);
+        steering = clamp(wrapAngle(targetHeading - currentHeading), -1, 1) * h.turnRate;
+      }
+      h.angle = wrapAngle(h.angle + (h.drift + steering) * dt + Math.sin(h.wobble) * wobble * dt);
       h.x += Math.cos(h.angle + Math.PI) * h.speed * dt;
       h.y += Math.sin(h.angle + Math.PI) * h.speed * dt;
       h.trail.push({ x: h.x, y: h.y, life: .24 });
@@ -457,8 +477,8 @@
         }
         continue;
       }
-      const towardStation = Math.atan2(dy, dx);
-      const aligned = Math.abs(wrapAngle(towardStation - state.shieldAngle)) <= halfArc;
+      const hazardAngle = Math.atan2(h.y - c.y, h.x - c.x);
+      const aligned = Math.abs(wrapAngle(hazardAngle - state.shieldAngle)) <= halfArc;
       if (!h.passedShield && distance <= shieldRadius && distance > stationRadius() + 5) {
         h.passedShield = true;
         if (state.shieldOn && state.energy > 0 && aligned) {
@@ -644,7 +664,9 @@
     state.hazards.forEach((h) => {
       const palette = h.kind === 'splitter' || h.kind === 'fragment'
         ? { trail: '#b878ff', center: 'rgba(190, 133, 255, .98)', mid: 'rgba(149, 83, 255, .82)', edge: 'rgba(99, 54, 190, 0)', core: '#dab9ff', shadow: '#a65cff' }
-        : h.kind === 'heavy'
+        : h.kind === 'seeker'
+          ? { trail: '#ffe079', center: 'rgba(255, 226, 112, .98)', mid: 'rgba(255, 161, 68, .82)', edge: 'rgba(171, 93, 30, 0)', core: '#ffe979', shadow: '#ffd34f' }
+          : h.kind === 'heavy'
           ? { trail: '#ff4c35', center: 'rgba(255, 58, 41, .96)', mid: 'rgba(255, 92, 48, .82)', edge: 'rgba(255, 56, 35, 0)', core: '#ff422c', shadow: '#ff5a37' }
           : { trail: '#ff9662', center: 'rgba(255, 174, 98, .97)', mid: 'rgba(255, 92, 48, .82)', edge: 'rgba(255, 56, 35, 0)', core: '#ffb36b', shadow: '#ff5a37' };
       h.trail.forEach((p) => {
