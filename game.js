@@ -48,6 +48,7 @@
     nebulaGradient: null,
     menuSunGradient: null,
     pointer: { x: 0, y: 0, active: false },
+    keyboardAimKeys: new Set(),
     menuDrift: 0
   };
 
@@ -57,6 +58,16 @@
     3: { waves: 5, waveDuration: 16, spawnBase: 1.55, spawnFloor: .95, speed: 86, damage: 34, initialSpawn: 1.25 }
   };
   const missionNames = { 1: 'SHIELD TRAINING', 2: 'SOLAR STORM', 3: 'ECLIPSE PROTOCOL' };
+  const aimKeyDirections = {
+    ArrowLeft: [-1, 0],
+    KeyA: [-1, 0],
+    ArrowRight: [1, 0],
+    KeyD: [1, 0],
+    ArrowUp: [0, -1],
+    KeyW: [0, -1],
+    ArrowDown: [0, 1],
+    KeyS: [0, 1]
+  };
 
   const rand = (min, max) => min + Math.random() * (max - min);
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
@@ -232,6 +243,7 @@
 
   function beginGame(level) {
     ensureAudio();
+    clearKeyboardAim();
     state.level = level;
     state.selectedLevel = level;
     state.elapsed = 0;
@@ -258,6 +270,7 @@
 
   function togglePause() {
     if (state.mode === 'playing') {
+      clearKeyboardAim();
       setMode('paused');
       pauseButton.hidden = true;
     } else if (state.mode === 'paused') {
@@ -751,7 +764,23 @@
     requestAnimationFrame(frame);
   }
 
+  function updateKeyboardAim() {
+    let x = 0;
+    let y = 0;
+    state.keyboardAimKeys.forEach((code) => {
+      const direction = aimKeyDirections[code];
+      x += direction[0];
+      y += direction[1];
+    });
+    if (x || y) state.shieldAngle = Math.atan2(y, x);
+  }
+
+  function clearKeyboardAim() {
+    state.keyboardAimKeys.clear();
+  }
+
   function updateAim(event) {
+    clearKeyboardAim();
     const rect = canvas.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
@@ -817,15 +846,26 @@
   soundButton.addEventListener('click', toggleSound);
 
   window.addEventListener('keydown', (event) => {
-    if (event.code === 'Space' || event.code === 'Escape') {
+    if (aimKeyDirections[event.code] && state.mode === 'playing') {
+      event.preventDefault();
+      state.keyboardAimKeys.add(event.code);
+      updateKeyboardAim();
+    } else if (event.code === 'KeyE' && state.mode === 'playing') {
+      event.preventDefault();
+      if (!event.repeat) activateShield();
+    } else if (event.code === 'Space' || event.code === 'Escape' || event.code === 'KeyP') {
       if (state.mode === 'playing' || state.mode === 'paused') {
         event.preventDefault();
-        togglePause();
+        if (!event.repeat) togglePause();
       }
     } else if (event.key.toLowerCase() === 'r') {
       if (state.mode === 'playing' || state.mode === 'paused' || state.mode === 'victory' || state.mode === 'defeat') beginGame(state.level);
     }
   });
+  window.addEventListener('keyup', (event) => {
+    if (state.keyboardAimKeys.delete(event.code) && state.mode === 'playing') updateKeyboardAim();
+  });
+  window.addEventListener('blur', clearKeyboardAim);
   window.addEventListener('resize', resize);
   resize();
   updateHud();

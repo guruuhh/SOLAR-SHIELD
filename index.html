@@ -28,7 +28,7 @@
       </a>
       <div class="top-actions">
         <button class="icon-button" id="sound-button" aria-label="Mute sound" title="Toggle sound">♫</button>
-        <button class="icon-button" id="pause-button" aria-label="Pause game" title="Pause (Space)" hidden>Ⅱ</button>
+        <button class="icon-button" id="pause-button" aria-label="Pause game" title="Pause (Space, Esc, or P)" hidden>Ⅱ</button>
       </div>
     </header>
 
@@ -45,9 +45,9 @@
 
     <div class="toast" id="toast" aria-live="polite"></div>
     <div class="tutorial-hint" id="tutorial-hint" hidden>
-      <span class="hint-key">01</span><span><b>Track the flare</b><small>Move your pointer to aim the shield.</small></span>
+      <span class="hint-key">01</span><span><b>Track the flare</b><small>Move your pointer or use WASD / arrows to aim.</small></span>
       <span class="hint-divider"></span>
-      <span class="hint-key">02</span><span><b>Catch the impact</b><small>Click or tap to power the shield.</small></span>
+      <span class="hint-key">02</span><span><b>Catch the impact</b><small>Click, tap, or press E to power the shield.</small></span>
     </div>
 
     <section class="screen active" id="menu-screen">
@@ -93,12 +93,12 @@
         <h2>Hold the <em>line.</em></h2>
         <p class="dialog-copy">Your shield only protects one arc at a time. Read the flare, turn into it, and switch on just before impact.</p>
         <div class="instruction-grid">
-          <div class="instruction"><span class="instruction-icon">⌖</span><b>AIM</b><p>Move your mouse or finger to rotate the shield around the station.</p></div>
-          <div class="instruction"><span class="instruction-icon">◉</span><b>ACTIVATE</b><p>Click or tap to toggle the shield. It drains energy while active and recharges while off.</p></div>
+          <div class="instruction"><span class="instruction-icon">⌖</span><b>AIM</b><p>Move your mouse or finger, or use WASD / arrow keys to aim the shield.</p></div>
+          <div class="instruction"><span class="instruction-icon">◉</span><b>ACTIVATE</b><p>Click, tap, or press E to toggle the shield. It drains energy while active and recharges while off.</p></div>
           <div class="instruction"><span class="instruction-icon">✦</span><b>INTERCEPT</b><p>Cover a solar burst at the edge of the station. A clean block builds your combo.</p></div>
           <div class="instruction"><span class="instruction-icon">⌁</span><b>SURVIVE</b><p>Protect the outpost through every wave. Three direct hits will end the mission.</p></div>
         </div>
-        <div class="control-note"><span>DESKTOP</span> MOUSE TO AIM <i>·</i> CLICK TO FIRE <i>·</i> SPACE TO PAUSE <span class="mobile-label">TOUCH</span> TAP TO AIM &amp; ACTIVATE</div>
+        <div class="control-note"><span>DESKTOP</span> MOUSE / WASD / ARROWS TO AIM <i>·</i> CLICK / E TO ACTIVATE <i>·</i> SPACE / ESC / P TO PAUSE <span class="mobile-label">TOUCH</span> TAP TO AIM &amp; ACTIVATE</div>
         <button class="button button-primary launch-button" id="manual-start"><span>UNDERSTOOD — DEPLOY</span><b>↗</b></button>
       </div>
     </section>

@@ -219,7 +219,7 @@ h1 em, h2 em { color: var(--cyan); font-style: normal; text-shadow: 0 0 35px rgb
   .score-card { min-width: 60px; }
   .wave-card { min-width: 68px; }
   .shield-indicator { padding: 0 5px; font-size: 5px; }
-  .tutorial-hint { gap: 5px; }
+  .tutorial-hint { width: calc(100% - 20px); gap: 5px; justify-content: center; white-space: normal; }
 }
 @media (max-height: 650px) and (min-width: 701px) {
   .menu-content { margin-top: 0; }
