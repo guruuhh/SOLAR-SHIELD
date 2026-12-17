@@ -31,9 +31,11 @@ button { color: inherit; }
 .screen { display: none; position: absolute; z-index: 5; inset: 0; align-items: center; justify-content: center; padding: 96px 24px 70px; background: rgba(4, 8, 18, .42); backdrop-filter: blur(2px); animation: screenIn .35s ease both; }
 .screen.active { display: flex; }
 @keyframes screenIn { from { opacity: 0; } to { opacity: 1; } }
-.menu-content { width: min(1120px, 100%); margin: 20px auto 0; padding-left: clamp(0px, 7vw, 96px); }
+.menu-content { position: relative; width: min(1120px, 100%); margin: 20px auto 0; padding: 14px 0 14px clamp(24px, 7vw, 96px); }
+.menu-content::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: linear-gradient(transparent, rgba(102, 217, 255, .52), transparent); }
+#menu-screen { background: linear-gradient(90deg, rgba(4, 8, 18, .72), rgba(4, 8, 18, .4) 52%, rgba(4, 8, 18, .15)); }
 .status-line, .kicker, .mission-meta small, .eyebrow, .footer, .menu-orbit-label, .level-info i, .control-note, .result-stats small { font-family: 'DM Mono', Consolas, monospace; letter-spacing: .12em; }
-.status-line { display: flex; align-items: center; gap: 10px; color: #8c9bb4; font-size: 9px; }
+.status-line { display: flex; align-items: center; gap: 10px; width: fit-content; padding: 8px 11px; border: 1px solid rgba(111, 228, 172, .14); background: rgba(10, 25, 31, .52); color: #8c9bb4; font-size: 9px; }
 .status-line .line { width: 32px; height: 1px; background: rgba(135, 165, 211, .3); }
 .status-line { color: #77dfb6; }
 .live-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #6fe4ac; box-shadow: 0 0 11px #6fe4ac; animation: blink 1.8s infinite; }
@@ -41,9 +43,9 @@ button { color: inherit; }
 .kicker { margin: 28px 0 12px; color: var(--cyan); font-size: 10px; }
 .kicker span { padding: 0 5px; color: #5b6b86; }
 h1, h2, p { margin-top: 0; }
-h1 { margin-bottom: 19px; font-size: clamp(48px, 7vw, 88px); line-height: .96; letter-spacing: -.075em; font-weight: 700; }
+h1 { margin-bottom: 19px; font-size: clamp(48px, 7vw, 88px); line-height: .96; letter-spacing: -.075em; font-weight: 700; text-wrap: balance; }
 h1 em, h2 em { color: var(--cyan); font-style: normal; text-shadow: 0 0 35px rgba(66, 142, 255, .27); }
-.intro { margin-bottom: 32px; color: #9aa8bf; font-size: 14px; line-height: 1.85; }
+.intro { max-width: 420px; margin-bottom: 26px; color: #9aa8bf; font-size: 14px; line-height: 1.85; }
 .menu-actions { display: flex; align-items: center; gap: 16px; }
 .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: space-between; gap: 25px; padding: 0 17px; border-radius: 2px; cursor: pointer; font-size: 10px; font-weight: 800; letter-spacing: .13em; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
 .button[hidden] { display: none; }
@@ -51,15 +53,18 @@ h1 em, h2 em { color: var(--cyan); font-style: normal; text-shadow: 0 0 35px rgb
 .button b { font-size: 17px; font-weight: 500; }
 .button-primary { border: 1px solid rgba(117, 207, 255, .8); color: #05111f; background: linear-gradient(110deg, #7be0ff, #4e9fff); box-shadow: 0 8px 26px rgba(56, 144, 255, .2); }
 .button-primary:hover { box-shadow: 0 9px 35px rgba(56, 174, 255, .42); }
+.menu-actions .button { min-height: 54px; }
+.menu-actions .button-primary { min-width: 260px; }
+.menu-actions .button-primary b { width: 27px; height: 27px; display: grid; place-items: center; border: 1px solid rgba(5, 17, 31, .2); border-radius: 50%; }
 .button-quiet { border: 1px solid rgba(141, 168, 210, .2); background: rgba(16, 25, 45, .55); color: #a7b5ca; }
 .button-quiet:hover { color: var(--ink); border-color: rgba(102, 217, 255, .5); }
 .button-quiet span { color: var(--cyan); font-size: 16px; }
-.mission-meta { display: flex; gap: 45px; margin-top: 54px; }
-.mission-meta span { display: grid; gap: 7px; }
-.mission-meta small { color: #697892; font-size: 8px; }
-.mission-meta b { font: 10px 'DM Mono', monospace; letter-spacing: .08em; color: #c0cde0; }
+.mission-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 42px; }
+.mission-meta span { display: grid; min-width: 112px; gap: 7px; padding: 11px 13px; border: 1px solid rgba(143, 175, 226, .12); background: rgba(9, 15, 31, .55); }
+.mission-meta small { color: #7d8ca5; font-size: 7px; }
+.mission-meta b { font: 9px 'DM Mono', monospace; letter-spacing: .08em; color: #c0cde0; }
 .mission-meta .threat { color: #ff9a66; }
-.menu-orbit-label { position: absolute; right: clamp(28px, 8vw, 120px); bottom: 17%; display: grid; gap: 7px; color: #8190aa; font-size: 9px; text-align: right; }
+.menu-orbit-label { position: absolute; right: clamp(28px, 8vw, 120px); bottom: 17%; display: grid; gap: 7px; padding: 12px 14px; border: 1px solid rgba(143, 175, 226, .14); border-right: 2px solid rgba(102, 217, 255, .48); background: rgba(9, 15, 31, .62); color: #8190aa; font-size: 9px; text-align: right; backdrop-filter: blur(8px); }
 .menu-orbit-label b { font-size: 11px; color: #b7c8e1; }
 .footer { position: absolute; z-index: 7; left: 0; right: 0; bottom: 0; height: 43px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px, 4.5vw, 72px); border-top: 1px solid rgba(151, 177, 219, .08); color: #63718a; font-size: 8px; }
 .dialog-panel { width: min(560px, 100%); padding: 36px 40px; border: 1px solid rgba(134, 168, 221, .23); border-top-color: rgba(102, 217, 255, .5); background: linear-gradient(145deg, rgba(13, 23, 43, .96), rgba(7, 13, 27, .96)); box-shadow: 0 28px 90px rgba(0, 0, 0, .48), 0 0 50px rgba(36, 111, 190, .07); position: relative; }
@@ -146,14 +151,16 @@ h1 em, h2 em { color: var(--cyan); font-style: normal; text-shadow: 0 0 35px rgb
   .brand small { font-size: 8px; }
   .screen { padding: 80px 18px 58px; }
   .menu-content { padding: 0; margin-top: 0; }
+  .menu-content::before { display: none; }
   .status-line { font-size: 7px; gap: 7px; }
   .status-line .line { width: 18px; }
   .kicker { margin-top: 23px; font-size: 9px; }
   h1 { font-size: clamp(48px, 13vw, 68px); }
-  .intro { font-size: 12px; }
+  .intro { max-width: 360px; margin-bottom: 22px; font-size: 12px; }
   .menu-actions { align-items: stretch; flex-direction: column; width: min(300px, 100%); gap: 9px; }
   .menu-actions .button { width: 100%; }
-  .mission-meta { gap: 22px; margin-top: 32px; }
+  .mission-meta { gap: 6px; margin-top: 24px; }
+  .mission-meta span { min-width: 0; padding: 8px 9px; }
   .mission-meta small { font-size: 7px; }
   .mission-meta b { font-size: 8px; }
   .menu-orbit-label { right: 22px; bottom: 72px; font-size: 7px; }
