@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b17">
+  <meta name="description" content="G0180: SOLAR SHIELD — defend the station against a relentless solar storm.">
+  <title>G0180: SOLAR SHIELD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game-canvas" aria-label="Solar Shield game field"></canvas>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Solar Shield home">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <span><strong>SOLAR SHIELD</strong><small>DEFENSE SYSTEMS <i>·</i> G0180</small></span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-button" id="sound-button" aria-label="Mute sound" title="Toggle sound">♫</button>
+        <button class="icon-button" id="pause-button" aria-label="Pause game" title="Pause (Space)" hidden>Ⅱ</button>
+      </div>
+    </header>
+
+    <section class="hud" id="hud" aria-live="polite" hidden>
+      <div class="hud-card level-card"><span class="eyebrow">MISSION</span><strong id="hud-level">LEVEL 01</strong><small id="hud-level-name">SHIELD TRAINING</small></div>
+      <div class="hud-card score-card"><span class="eyebrow">SCORE</span><strong id="hud-score">000000</strong><small id="hud-combo">COMBO ×1</small></div>
+      <div class="hud-card health-card">
+        <div class="health-label"><span class="eyebrow">STATION INTEGRITY</span><strong id="hud-health">100%</strong></div>
+        <div class="health-track"><span id="health-fill"></span></div>
+      </div>
+      <div class="hud-card wave-card"><span class="eyebrow">WAVE <b id="hud-wave">01 / 03</b></span><strong id="hud-timer">00:00</strong><small id="hud-objective">HOLD THE LINE</small></div>
+      <div class="shield-indicator" id="shield-indicator"><span class="shield-dot"></span><span id="shield-label">SHIELD OFF</span></div>
+    </section>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="tutorial-hint" id="tutorial-hint" hidden>
+      <span class="hint-key">01</span><span><b>Track the flare</b><small>Move your pointer to aim the shield.</small></span>
+      <span class="hint-divider"></span>
+      <span class="hint-key">02</span><span><b>Catch the impact</b><small>Click or tap to power the shield.</small></span>
+    </div>
+
+    <section class="screen active" id="menu-screen">
+      <div class="menu-content">
+        <div class="status-line"><span class="live-dot"></span> ORBITAL DEFENSE NETWORK <span class="line"></span> SYSTEM ONLINE</div>
+        <p class="kicker">G0180 <span>/</span> DEEP-SPACE SURVIVAL</p>
+        <h1>THE SUN<br><em>IS WATCHING.</em></h1>
+        <p class="intro">A solar storm is bearing down on the outpost.<br>One shield. One station. Don't let the light through.</p>
+        <div class="menu-actions">
+          <button class="button button-primary" id="start-button"><span>INITIALIZE DEFENSE</span><b>↗</b></button>
+          <button class="button button-quiet" id="how-button">HOW TO PLAY <span>＋</span></button>
+        </div>
+        <div class="mission-meta"><span><small>THREAT LEVEL</small><b class="threat">SEVERE</b></span><span><small>SECTOR</small><b>HELIOS-9</b></span><span><small>PROTOCOL</small><b>G0180 / SS</b></span></div>
+      </div>
+      <div class="menu-orbit-label"><span>OUTPOST</span><b>09° 41′ 28″ N</b></div>
+    </section>
+
+    <section class="screen" id="level-screen">
+      <div class="dialog-panel level-panel">
+        <button class="back-button" data-screen="menu-screen">← <span>BACK</span></button>
+        <p class="kicker">SELECT OPERATION</p>
+        <h2>Choose your <em>frontier.</em></h2>
+        <p class="dialog-copy">Every wave is a little less forgiving. Keep your eyes on the horizon.</p>
+        <div class="level-options">
+          <button class="level-option selected" data-level="1">
+            <span class="level-number">01</span><span class="level-info"><b>SHIELD TRAINING</b><small>Learn the rhythm. Three escalating waves.</small><i>STANDARD ORBIT · 3 WAVES</i></span><span class="level-arrow">↗</span>
+          </button>
+          <button class="level-option" data-level="2">
+            <span class="level-number danger">02</span><span class="level-info"><b>SOLAR STORM</b><small>Multiple vectors. No time to breathe.</small><i>STORM FRONT · 4 WAVES</i></span><span class="level-arrow">↗</span>
+          </button>
+          <button class="level-option" data-level="3">
+            <span class="level-number eclipse">03</span><span class="level-info"><b>ECLIPSE PROTOCOL</b><small>Forking flares. The final defense line.</small><i>ECLIPSE FRONT · 5 WAVES</i></span><span class="level-arrow">↗</span>
+          </button>
+        </div>
+        <button class="button button-primary launch-button" id="launch-button"><span>DEPLOY TO ORBIT</span><b>↗</b></button>
+      </div>
+    </section>
+
+    <section class="screen" id="how-screen">
+      <div class="dialog-panel how-panel">
+        <button class="back-button" data-screen="menu-screen">← <span>BACK</span></button>
+        <p class="kicker">FIELD MANUAL / 01</p>
+        <h2>Hold the <em>line.</em></h2>
+        <p class="dialog-copy">Your shield only protects one arc at a time. Read the flare, turn into it, and switch on just before impact.</p>
+        <div class="instruction-grid">
+          <div class="instruction"><span class="instruction-icon">⌖</span><b>AIM</b><p>Move your mouse or finger to rotate the shield around the station.</p></div>
+          <div class="instruction"><span class="instruction-icon">◉</span><b>ACTIVATE</b><p>Click or tap to toggle the shield. It drains energy while active and recharges while off.</p></div>
+          <div class="instruction"><span class="instruction-icon">✦</span><b>INTERCEPT</b><p>Cover a solar burst at the edge of the station. A clean block builds your combo.</p></div>
+          <div class="instruction"><span class="instruction-icon">⌁</span><b>SURVIVE</b><p>Protect the outpost through every wave. Three direct hits will end the mission.</p></div>
+        </div>
+        <div class="control-note"><span>DESKTOP</span> MOUSE TO AIM <i>·</i> CLICK TO FIRE <i>·</i> SPACE TO PAUSE <span class="mobile-label">TOUCH</span> TAP TO AIM &amp; ACTIVATE</div>
+        <button class="button button-primary launch-button" id="manual-start"><span>UNDERSTOOD — DEPLOY</span><b>↗</b></button>
+      </div>
+    </section>
+
+    <section class="screen" id="pause-screen">
+      <div class="dialog-panel compact-panel">
+        <p class="kicker">MISSION PAUSED</p><h2>Take a <em>breath.</em></h2>
+        <p class="dialog-copy">The storm can wait. Your station is safe for now.</p>
+        <button class="button button-primary" id="resume-button"><span>RESUME MISSION</span><b>▶</b></button>
+        <button class="button button-quiet wide-quiet" id="pause-restart">RESTART MISSION <span>↻</span></button>
+        <button class="text-button" data-screen="menu-screen">ABORT TO MAIN MENU</button>
+      </div>
+    </section>
+
+    <section class="screen" id="result-screen">
+      <div class="dialog-panel compact-panel result-panel">
+        <p class="kicker" id="result-kicker">MISSION REPORT / COMPLETE</p>
+        <h2 id="result-title">Orbit <em>secured.</em></h2>
+        <p class="dialog-copy" id="result-copy">The outpost is still standing. The stars are yours tonight.</p>
+        <div class="result-stats"><span><small>FINAL SCORE</small><b id="result-score">000000</b></span><span><small>BEST COMBO</small><b id="result-combo">×01</b></span></div>
+        <button class="button button-primary" id="result-restart"><span>FLY AGAIN</span><b>↻</b></button>
+        <button class="button button-quiet wide-quiet" id="next-level"><span>PROCEED TO SOLAR STORM</span><b>↗</b></button>
+        <button class="text-button" data-screen="menu-screen">RETURN TO MAIN MENU</button>
+      </div>
+    </section>
+
+    <footer class="footer"><span>G0180 <i>·</i> SOLAR SHIELD</span><span>DEFEND THE LIGHT <i>·</i> HELIOS-9</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
