@@ -20,6 +20,7 @@
     waveDuration: 16,
     waveCount: 3,
     score: 0,
+    bestScore: 0,
     health: 100,
     combo: 0,
     bestCombo: 0,
@@ -68,14 +69,31 @@
     ArrowDown: [0, 1],
     KeyS: [0, 1]
   };
+  const bestScoreKey = 'solar-shield-best-score';
 
   const rand = (min, max) => min + Math.random() * (max - min);
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+  const formatScore = (score) => String(score).padStart(6, '0');
   const wrapAngle = (angle) => {
     while (angle > Math.PI) angle -= Math.PI * 2;
     while (angle < -Math.PI) angle += Math.PI * 2;
     return angle;
   };
+  function readBestScore() {
+    try {
+      const saved = window.localStorage.getItem(bestScoreKey);
+      if (saved === null) return 0;
+      const score = Number(saved);
+      if (Number.isSafeInteger(score) && score >= 0) return score;
+      console.warn('Ignoring invalid saved Solar Shield score.');
+      return 0;
+    } catch (error) {
+      console.error('Unable to load the saved Solar Shield score.', error);
+      return 0;
+    }
+  }
+
+  state.bestScore = readBestScore();
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
@@ -133,7 +151,7 @@
     const remain = Math.max(0, cfg.waves * cfg.waveDuration - state.elapsed);
     $('hud-level').textContent = `LEVEL 0${state.level}`;
     $('hud-level-name').textContent = missionNames[state.level];
-    $('hud-score').textContent = String(state.score).padStart(6, '0');
+    $('hud-score').textContent = formatScore(state.score);
     $('hud-combo').textContent = `COMBO ×${Math.max(1, state.combo)}`;
     $('hud-health').textContent = `${Math.ceil(state.health)}%`;
     $('health-fill').style.width = `${state.health}%`;
@@ -153,6 +171,24 @@
     el.classList.add('show');
     clearTimeout(state.toastTimeout);
     state.toastTimeout = setTimeout(() => el.classList.remove('show'), 1200);
+  }
+
+  function updateBestScoreDisplay() {
+    const formatted = formatScore(state.bestScore);
+    $('menu-best-score').textContent = formatted;
+    $('result-best-score').textContent = formatted;
+  }
+
+  function recordBestScore() {
+    if (state.score <= state.bestScore) return;
+    state.bestScore = state.score;
+    updateBestScoreDisplay();
+    try {
+      window.localStorage.setItem(bestScoreKey, String(state.bestScore));
+    } catch (error) {
+      console.error('Unable to save the Solar Shield score.', error);
+      toast('BEST SCORE COULD NOT BE SAVED');
+    }
   }
 
   function ensureAudio() {
@@ -286,7 +322,7 @@
     $('pause-level').textContent = `LEVEL 0${state.level}`;
     $('pause-wave').textContent = `${String(state.wave).padStart(2, '0')} / ${String(cfg.waves).padStart(2, '0')}`;
     $('pause-health').textContent = `${Math.ceil(state.health)}%`;
-    $('pause-score').textContent = String(state.score).padStart(6, '0');
+    $('pause-score').textContent = formatScore(state.score);
   }
 
   function finishGame(won) {
@@ -298,7 +334,8 @@
     $('result-copy').textContent = won
       ? 'The outpost is still standing. The stars are yours tonight.'
       : 'The solar front breached the station. Helios-9 has gone dark.';
-    $('result-score').textContent = String(state.score).padStart(6, '0');
+    $('result-score').textContent = formatScore(state.score);
+    $('result-best-score').textContent = formatScore(state.bestScore);
     $('result-combo').textContent = `×${String(state.bestCombo).padStart(2, '0')}`;
     $('next-level').hidden = !(won && state.level < 3);
     if (won && state.level < 3) {
@@ -384,6 +421,7 @@
     state.comboTimer = 4;
     const multiplier = Math.min(8, 1 + Math.floor((state.combo - 1) / 3));
     state.score += 100 * multiplier + (hazard.kind === 'heavy' ? 50 : 0);
+    recordBestScore();
     state.energy = Math.max(0, state.energy - (hazard.kind === 'heavy' ? 10 : 7));
     state.stationPulse = .38;
     addBurst(hazard.x, hazard.y, '#81eaff', 19, 110);
@@ -900,5 +938,6 @@
   window.addEventListener('resize', resize);
   resize();
   updateHud();
+  updateBestScoreDisplay();
   requestAnimationFrame(frame);
 })();

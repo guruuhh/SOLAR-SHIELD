@@ -131,7 +131,7 @@ h1 em, h2 em { color: var(--cyan); font-style: normal; text-shadow: 0 0 35px rgb
 .wide-quiet span { margin-left: auto; }
 .text-button { margin-top: 20px; padding: 6px; border: 0; background: transparent; color: #6f7d96; cursor: pointer; font: 9px 'DM Mono', monospace; letter-spacing: .1em; }
 .text-button:hover { color: var(--cyan); }
-.result-stats { display: flex; justify-content: center; gap: 45px; margin: 26px 0 18px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.result-stats { display: flex; justify-content: center; gap: 18px; margin: 26px 0 18px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .result-stats span { display: grid; gap: 7px; }
 .result-stats small { color: #74839b; font-size: 8px; }
 .result-stats b { font: 18px 'DM Mono', monospace; color: var(--cyan); }
@@ -182,7 +182,7 @@ h1 em, h2 em { color: var(--cyan); font-style: normal; text-shadow: 0 0 35px rgb
   .intro { max-width: 360px; margin-bottom: 22px; font-size: 12px; }
   .menu-actions { align-items: stretch; flex-direction: column; width: min(300px, 100%); gap: 9px; }
   .menu-actions .button { width: 100%; }
-  .mission-meta { gap: 6px; margin-top: 24px; }
+  .mission-meta { gap: 6px; margin-top: 16px; }
   .mission-meta span { min-width: 0; padding: 8px 9px; }
   .mission-meta small { font-size: 7px; }
   .mission-meta b { font-size: 8px; }
