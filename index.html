@@ -11,6 +11,15 @@
 <body>
   <main class="game-shell">
     <canvas id="game-canvas" aria-label="Solar Shield game field"></canvas>
+    <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
+      <div class="loading-panel">
+        <span class="loading-mark" aria-hidden="true">◈</span>
+        <p class="loading-kicker">HELIOS-9 / SYSTEM BOOT</p>
+        <p class="loading-title">DEFENSE GRID <strong>INITIALIZING</strong></p>
+        <div class="loading-track" aria-hidden="true"><span></span></div>
+        <p class="loading-copy">CALIBRATING ORBITAL SHIELD</p>
+      </div>
+    </div>
 
     <header class="topbar">
       <a class="brand" href="#" aria-label="Solar Shield home">

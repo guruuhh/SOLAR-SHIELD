@@ -5,6 +5,7 @@
   const ctx = canvas.getContext('2d');
   const $ = (id) => document.getElementById(id);
   const screens = Array.from(document.querySelectorAll('.screen'));
+  const loadingScreen = $('loading-screen');
   const hud = $('hud');
   const soundButton = $('sound-button');
   const pauseButton = $('pause-button');
@@ -39,6 +40,7 @@
     ambient: null,
     toastTimeout: null,
     lastFrame: 0,
+    hasDrawn: false,
     dpr: 1,
     width: 0,
     height: 0,
@@ -742,6 +744,10 @@
     state.lastFrame = timestamp;
     if (!reducedMotion || state.mode === 'playing') update(dt);
     draw();
+    if (!state.hasDrawn) {
+      state.hasDrawn = true;
+      window.setTimeout(() => loadingScreen.classList.add('is-hidden'), 350);
+    }
     requestAnimationFrame(frame);
   }
 
