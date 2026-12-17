@@ -113,10 +113,20 @@ h1 em, h2 em { color: var(--cyan); font-style: normal; text-shadow: 0 0 35px rgb
 .control-note i { padding: 0 5px; color: #47546b; font-style: normal; }
 .mobile-label { margin-left: 10px; }
 .compact-panel { width: min(420px, 100%); text-align: center; padding: 36px 40px 32px; }
+.pause-panel { width: min(460px, 100%); max-height: 100%; overflow-y: auto; }
 .compact-panel .kicker { margin-top: 5px; }
 .compact-panel h2 { font-size: 38px; }
 .compact-panel .dialog-copy { margin-bottom: 22px; }
 .compact-panel .button { width: 100%; margin-top: 8px; }
+.pause-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 18px 0; }
+.pause-summary span { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border: 1px solid rgba(143, 175, 226, .13); background: rgba(7, 13, 27, .58); text-align: left; }
+.pause-summary small, .pause-controls-title { color: #74839b; font: 7px 'DM Mono', monospace; letter-spacing: .12em; }
+.pause-summary b { color: var(--cyan); font: 10px 'DM Mono', monospace; letter-spacing: .04em; }
+.pause-controls { margin: 0 0 13px; padding: 12px 0 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; }
+.pause-controls-title { margin: 0 0 7px; }
+.pause-control-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; }
+.pause-control-row kbd { color: var(--cyan); font: 8px 'DM Mono', monospace; white-space: nowrap; }
+.pause-control-row span { color: #8796ad; font: 7px 'DM Mono', monospace; letter-spacing: .08em; text-align: right; }
 .wide-quiet { justify-content: center; }
 .wide-quiet span { margin-left: auto; }
 .text-button { margin-top: 20px; padding: 6px; border: 0; background: transparent; color: #6f7d96; cursor: pointer; font: 9px 'DM Mono', monospace; letter-spacing: .1em; }
@@ -194,6 +204,18 @@ h1 em, h2 em { color: var(--cyan); font-style: normal; text-shadow: 0 0 35px rgb
   .instruction p { font-size: 8px; }
   .control-note { font-size: 7px; }
   .compact-panel { padding: 30px 24px 26px; }
+  #pause-screen { padding: 68px 14px 42px; }
+  .pause-panel { padding: 20px 18px 14px; }
+  .pause-panel .kicker { margin-top: 0; }
+  .pause-panel h2 { margin-bottom: 7px; font-size: 30px; }
+  .pause-panel .dialog-copy { margin-bottom: 10px; }
+  .pause-summary { gap: 5px; margin: 12px 0; }
+  .pause-summary span { padding: 7px 8px; }
+  .pause-controls { margin-bottom: 8px; padding: 8px 0 5px; }
+  .pause-controls-title { margin-bottom: 4px; }
+  .pause-control-row { padding: 2px 0; }
+  .pause-panel .button { min-height: 42px; margin-top: 5px; }
+  .pause-panel .text-button { margin-top: 8px; }
   .hud { top: 72px; width: calc(100% - 22px); gap: 4px; }
   .hud-card { min-width: 0; padding: 7px 7px; gap: 3px; }
   .hud-card strong { font-size: 10px; }

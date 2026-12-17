@@ -271,6 +271,7 @@
   function togglePause() {
     if (state.mode === 'playing') {
       clearKeyboardAim();
+      updatePauseSummary();
       setMode('paused');
       pauseButton.hidden = true;
     } else if (state.mode === 'paused') {
@@ -278,6 +279,14 @@
       pauseButton.hidden = false;
       state.lastFrame = performance.now();
     }
+  }
+
+  function updatePauseSummary() {
+    const cfg = config[state.level];
+    $('pause-level').textContent = `LEVEL 0${state.level}`;
+    $('pause-wave').textContent = `${String(state.wave).padStart(2, '0')} / ${String(cfg.waves).padStart(2, '0')}`;
+    $('pause-health').textContent = `${Math.ceil(state.health)}%`;
+    $('pause-score').textContent = String(state.score).padStart(6, '0');
   }
 
   function finishGame(won) {

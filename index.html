@@ -104,9 +104,22 @@
     </section>
 
     <section class="screen" id="pause-screen">
-      <div class="dialog-panel compact-panel">
+      <div class="dialog-panel compact-panel pause-panel">
         <p class="kicker">MISSION PAUSED</p><h2>Take a <em>breath.</em></h2>
         <p class="dialog-copy">The storm can wait. Your station is safe for now.</p>
+        <div class="pause-summary" aria-label="Current mission status">
+          <span><small>MISSION</small><b id="pause-level">LEVEL 01</b></span>
+          <span><small>WAVE</small><b id="pause-wave">01 / 03</b></span>
+          <span><small>INTEGRITY</small><b id="pause-health">100%</b></span>
+          <span><small>SCORE</small><b id="pause-score">000000</b></span>
+        </div>
+        <div class="pause-controls" aria-label="Controls">
+          <p class="pause-controls-title">QUICK CONTROLS</p>
+          <div class="pause-control-row"><kbd>WASD / ARROWS</kbd><span>AIM SHIELD</span></div>
+          <div class="pause-control-row"><kbd>E / CLICK / TAP</kbd><span>TOGGLE SHIELD</span></div>
+          <div class="pause-control-row"><kbd>SPACE / ESC / P</kbd><span>PAUSE / RESUME</span></div>
+          <div class="pause-control-row"><kbd>R</kbd><span>RESTART MISSION</span></div>
+        </div>
         <button class="button button-primary" id="resume-button"><span>RESUME MISSION</span><b>▶</b></button>
         <button class="button button-quiet wide-quiet" id="pause-restart">RESTART MISSION <span>↻</span></button>
         <button class="text-button" data-screen="menu-screen">ABORT TO MAIN MENU</button>
