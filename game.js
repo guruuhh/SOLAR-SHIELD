@@ -887,7 +887,11 @@
     $('launch-button').innerHTML = '<span>DEPLOY TO ORBIT</span><b>↗</b>';
     $('next-level').hidden = true;
     state.selectedLevel = 1;
-    document.querySelectorAll('.level-option').forEach((el) => el.classList.toggle('selected', el.dataset.level === '1'));
+    document.querySelectorAll('.level-option').forEach((el) => {
+      const selected = el.dataset.level === '1';
+      el.classList.toggle('selected', selected);
+      el.setAttribute('aria-pressed', String(selected));
+    });
     showScreen('level-screen');
   });
   $('how-button').addEventListener('click', () => showScreen('how-screen'));
@@ -896,7 +900,11 @@
   document.querySelectorAll('.level-option').forEach((option) => {
     option.addEventListener('click', () => {
       state.selectedLevel = Number(option.dataset.level);
-      document.querySelectorAll('.level-option').forEach((el) => el.classList.toggle('selected', el === option));
+      document.querySelectorAll('.level-option').forEach((el) => {
+        const selected = el === option;
+        el.classList.toggle('selected', selected);
+        el.setAttribute('aria-pressed', String(selected));
+      });
     });
   });
   document.querySelectorAll('[data-screen]').forEach((button) => {
