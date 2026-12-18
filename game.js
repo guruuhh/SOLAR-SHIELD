@@ -268,7 +268,10 @@
     pauseButton.hidden = !playing;
     $('tutorial-hint').hidden = !(playing && state.level === 1 && state.elapsed < 8);
     if (mode === 'paused') showScreen('pause-screen');
-    else if (mode === 'victory' || mode === 'defeat') showScreen('result-screen');
+    else if (mode === 'victory' || mode === 'defeat') {
+      showScreen('result-screen');
+      $('result-restart').focus();
+    }
     else if (mode === 'menu') {
       showScreen('menu-screen');
       $('tutorial-hint').hidden = true;
