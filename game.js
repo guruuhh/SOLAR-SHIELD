@@ -950,7 +950,14 @@
   window.addEventListener('keyup', (event) => {
     if (state.keyboardAimKeys.delete(event.code) && state.mode === 'playing') updateKeyboardAim();
   });
-  window.addEventListener('blur', clearKeyboardAim);
+  function pauseOnFocusLoss() {
+    clearKeyboardAim();
+    if (state.mode === 'playing') togglePause();
+  }
+  window.addEventListener('blur', pauseOnFocusLoss);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseOnFocusLoss();
+  });
   window.addEventListener('resize', resize);
   resize();
   updateHud();
