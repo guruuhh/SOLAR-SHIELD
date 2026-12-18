@@ -882,6 +882,13 @@
   });
   canvas.addEventListener('pointerleave', () => { state.pointer.active = false; });
 
+  document.querySelector('.brand').addEventListener('click', (event) => {
+    event.preventDefault();
+    state.shieldOn = false;
+    clearKeyboardAim();
+    setMode('menu');
+  });
+
   $('start-button').addEventListener('click', () => {
     ensureAudio();
     $('launch-button').innerHTML = '<span>DEPLOY TO ORBIT</span><b>↗</b>';
