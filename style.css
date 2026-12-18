@@ -250,6 +250,10 @@ h1 em, h2 em { color: var(--cyan); font-style: normal; text-shadow: 0 0 35px rgb
   .dialog-panel { padding-top: 23px; padding-bottom: 23px; }
   .instruction-grid { gap: 12px 20px; margin: 17px 0; }
 }
+@media (max-height: 480px) {
+  .game-shell { min-height: 100%; }
+  .screen { align-items: flex-start; overflow-y: auto; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
