@@ -252,7 +252,7 @@
   function toggleSound() {
     state.muted = !state.muted;
     soundButton.textContent = state.muted ? '♩' : '♫';
-    soundButton.setAttribute('aria-label', state.muted ? 'Enable sound' : 'Mute sound');
+    soundButton.setAttribute('aria-pressed', String(!state.muted));
     if (state.audio) {
       state.audio.master.gain.setTargetAtTime(state.muted ? 0 : .25, state.audio.currentTime, .08);
       if (state.muted && state.ambient) state.ambient.gain.gain.setTargetAtTime(0, state.audio.currentTime, .08);
