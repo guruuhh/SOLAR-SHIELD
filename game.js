@@ -310,9 +310,11 @@
       updatePauseSummary();
       setMode('paused');
       pauseButton.hidden = true;
+      $('resume-button').focus();
     } else if (state.mode === 'paused') {
       setMode('playing');
       pauseButton.hidden = false;
+      pauseButton.focus();
       state.lastFrame = performance.now();
     }
   }
