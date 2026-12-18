@@ -144,6 +144,9 @@
 
   function showScreen(id) {
     screens.forEach((screen) => screen.classList.toggle('active', screen.id === id));
+    if (id === 'menu-screen') $('start-button').focus();
+    else if (id === 'level-screen') document.querySelector('.level-option.selected').focus();
+    else if (id === 'how-screen') document.querySelector('#how-screen .back-button').focus();
   }
 
   function updateHud() {
