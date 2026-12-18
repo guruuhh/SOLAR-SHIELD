@@ -915,6 +915,7 @@
   soundButton.addEventListener('click', toggleSound);
 
   window.addEventListener('keydown', (event) => {
+    const activatingButtonWithSpace = event.code === 'Space' && event.target instanceof HTMLButtonElement;
     if (aimKeyDirections[event.code] && state.mode === 'playing') {
       event.preventDefault();
       state.keyboardAimKeys.add(event.code);
@@ -922,7 +923,7 @@
     } else if (event.code === 'KeyE' && state.mode === 'playing') {
       event.preventDefault();
       if (!event.repeat) activateShield();
-    } else if (event.code === 'Space' || event.code === 'Escape' || event.code === 'KeyP') {
+    } else if ((event.code === 'Space' && !activatingButtonWithSpace) || event.code === 'Escape' || event.code === 'KeyP') {
       if (state.mode === 'playing' || state.mode === 'paused') {
         event.preventDefault();
         if (!event.repeat) togglePause();
