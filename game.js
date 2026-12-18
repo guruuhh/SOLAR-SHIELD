@@ -943,6 +943,15 @@
     } else if (event.code === 'KeyE' && state.mode === 'playing') {
       event.preventDefault();
       if (!event.repeat) activateShield();
+    } else if (
+      event.code === 'Escape'
+      && (state.mode === 'victory' || state.mode === 'defeat'
+        || $('level-screen').classList.contains('active')
+        || $('how-screen').classList.contains('active'))
+    ) {
+      event.preventDefault();
+      state.shieldOn = false;
+      setMode('menu');
     } else if ((event.code === 'Space' && !activatingButtonWithSpace) || event.code === 'Escape' || event.code === 'KeyP') {
       if (state.mode === 'playing' || state.mode === 'paused') {
         event.preventDefault();
